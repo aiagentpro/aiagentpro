@@ -12,10 +12,12 @@
 
 ## Background
 
-- **Enterprise modernisation:** leading the modernisation of core platforms for banks and financial institutions, from mainframe and legacy estates to cloud-native architecture
-- **AI-native engineering:** bringing agentic AI into how regulated organisations design, build, test and run software, with the governance and evidence their regulators expect
-- **Architecture for regulated industries:** enterprise and platform architecture where security, resilience and audit come first
-- **Multi-cloud platforms:** GCP, AWS and Azure; Certified Kubernetes Administrator (CKA); Generative AI certification
+- **Agentic platforms:** designing multi-agent systems for the enterprise, covering orchestration, memory, tool access and autonomy levels from human-approved to fully autonomous
+- **AI software factories:** agents that turn existing code into specs, specs into designs and designs into tested code, with the evidence trail regulated delivery needs
+- **Agent tooling and MCP:** MCP servers and agent skills that give coding agents real domain knowledge, from pharma data to legacy code
+- **Context for agents:** code and knowledge graphs that let agents understand large enterprise and legacy estates
+- **Agent security and governance:** guardrails, policy and audit for organisations running coding agents at scale
+- **Enterprise modernisation:** leading the modernisation of core platforms for banks and financial institutions, from mainframe to cloud-native on GCP, AWS and Azure, where security, resilience and audit come first
 
 ## Talk to me about
 
