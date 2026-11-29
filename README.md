@@ -12,10 +12,10 @@
 
 ## Background
 
-- Senior technology leader across agentic AI, cloud engineering and enterprise modernisation
-- Mainframe to cloud: COBOL, JCL, DB2 z/OS, VSAM and CICS estates moved to microservices on GCP, AWS and Azure
-- Enterprise architecture for regulated financial services
-- Certified Kubernetes Administrator (CKA), Generative AI certification
+- **Enterprise modernisation:** leading the modernisation of core platforms for banks and financial institutions, from mainframe and legacy estates to cloud-native architecture
+- **AI-native engineering:** bringing agentic AI into how regulated organisations design, build, test and run software, with the governance and evidence their regulators expect
+- **Architecture for regulated industries:** enterprise and platform architecture where security, resilience and audit come first
+- **Multi-cloud platforms:** GCP, AWS and Azure; Certified Kubernetes Administrator (CKA); Generative AI certification
 
 ## Talk to me about
 
