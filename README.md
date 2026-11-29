@@ -17,7 +17,7 @@
 - **Agent tooling and MCP:** MCP servers and agent skills that give coding agents real domain knowledge, from pharma data to legacy code
 - **Context for agents:** code and knowledge graphs that let agents understand large enterprise and legacy estates
 - **Agent security and governance:** guardrails, policy and audit for organisations running coding agents at scale
-- **Enterprise modernisation:** leading the modernisation of core platforms for banks and financial institutions, from mainframe to cloud-native on GCP, AWS and Azure, where security, resilience and audit come first
+- **Legacy modernisation:** leading the modernisation of core platforms for banks and financial institutions, from mainframe to cloud-native on GCP, AWS and Azure, where security, resilience and audit come first
 
 ## Talk to me about
 
