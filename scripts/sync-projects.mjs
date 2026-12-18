@@ -1,6 +1,6 @@
 // Rewrites the open-source table in README.md from this account's public repositories.
 // Usage: node scripts/sync-projects.mjs [--owner <login>]   (GITHUB_TOKEN is used when set, for the rate limit only)
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 
@@ -17,17 +17,24 @@ export function selectProjects(repos, owner) {
     .sort((a, b) => b.stargazers_count - a.stargazers_count || a.name.localeCompare(b.name));
 }
 
+/** Hand-written text kept whole, with only what would break a table cell removed. */
+export const flat = (text) => text.replace(/[|<>\r\n]+/g, " ").replace(/\s+/g, " ").trim();
+
 /** The first sentence of an untrusted description, made safe for a table cell. */
 export function summary(text) {
   const flat = text.replace(/[|<>\r\n]+/g, " ").replace(/\s+/g, " ").trim();
   const first = /^.*?[.!?](?=\s|$)/.exec(flat)?.[0] ?? flat;
-  const cut = first.length > 220 ? `${first.slice(0, 219).trimEnd()}…` : first;
+  const cut = first.length > 300 ? `${first.slice(0, 299).trimEnd()}…` : first;
   return cut.endsWith(".") || cut.endsWith("…") ? cut : `${cut}.`;
 }
 
-export function renderTable(projects) {
-  const rows = projects.map((r) => `| [**${r.name}**](${r.html_url}) | ${summary(r.description)} |`);
-  return ["| Project | What it does |", "| --- | --- |", ...rows].join("\n");
+/** projects.json holds the hand-written wedge and moat per repository name; a repository without an entry shows a dash. */
+export function renderTable(projects, positioning = {}) {
+  const rows = projects.map((r) => {
+    const p = positioning[r.name] ?? {};
+    return `| [**${r.name}**](${r.html_url}) | ${summary(r.description)} | ${p.wedge ? flat(p.wedge) : "–"} | ${p.moat ? flat(p.moat) : "–"} |`;
+  });
+  return ["| Project | What it does | Wedge | Moat |", "| --- | --- | --- | --- |", ...rows].join("\n");
 }
 
 export function replaceBlock(markdown, table) {
@@ -54,6 +61,9 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const args = process.argv.slice(2);
   const owner = args.includes("--owner") ? args[args.indexOf("--owner") + 1] : "aiagentpro";
   const file = resolve(fileURLToPath(import.meta.url), "../../README.md");
-  const next = replaceBlock(readFileSync(file, "utf8"), renderTable(selectProjects(await fetchRepos(owner), owner)));
-  writeFileSync(file, next);
+  const dataFile = resolve(fileURLToPath(import.meta.url), "../../projects.json");
+  const positioning = existsSync(dataFile) ? JSON.parse(readFileSync(dataFile, "utf8")) : {};
+  const projects = selectProjects(await fetchRepos(owner), owner);
+  for (const r of projects) if (!positioning[r.name]) console.warn(`No wedge and moat for ${r.name}: add it to projects.json`);
+  writeFileSync(file, replaceBlock(readFileSync(file, "utf8"), renderTable(projects, positioning)));
 }

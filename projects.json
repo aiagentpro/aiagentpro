@@ -1,0 +1,22 @@
+{
+  "tokenhound": {
+    "wedge": "Scans the places coding agents leave keys (agent config, transcripts, repos), checks which are live and prices the daily exposure, then blocks the next leak with a Claude Code hook.",
+    "moat": "Per-provider live-check and cost knowledge, plus a foothold in every place an agent runs: hook, MCP server, GitHub Action, pre-commit, npm, PyPI, Go."
+  },
+  "pharmaskills": {
+    "wedge": "Raw EDC export to validated SDTM in seconds, with 0 validation errors on two synthetic studies and a byte-identical rebuild.",
+    "moat": "A deterministic, tested engine (36 skills, 115 MCP tools) where the code computes and checks and the model only drafts, with published benchmarks against gold datasets across the drug lifecycle."
+  },
+  "agent-permission-packs": {
+    "wedge": "One command makes an MCP server read-only in Claude Code, Codex or Cursor.",
+    "moat": "A shared, openly licensed (CC0) dataset of every tool of every MCP server, classified once and checked against the server's source or behaviour, compiled to many policy formats."
+  },
+  "awesome-writing-styles": {
+    "wedge": "One command drops a WRITING.md into a project and points CLAUDE.md and AGENTS.md at it, so agent copy stops sounding generic.",
+    "moat": "30 curated styles measured on the same prompts (16 anti-slop matches without a style, 0 with one). The curation and the benchmark are the edge; the files themselves are easy to copy."
+  },
+  "terafactory": {
+    "wedge": "Teams in regulated engineering that must show what was checked, by whom and under which rules for every agent-written change.",
+    "moat": "Independent holdout tests the builder never sees, a signed certificate and hash-chained audit trail verifiable offline, and certification that fails closed."
+  }
+}
